@@ -84,7 +84,7 @@ export default function History() {
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-4">
               <img 
-                src="/attached_assets/image_1756977060722.png" 
+                src="/attached_assets/image_1756978418998.png" 
                 alt="AVAADA Logo" 
                 className="h-8 w-auto" 
               />
