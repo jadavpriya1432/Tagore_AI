@@ -65,8 +65,11 @@ Respond with JSON in this exact format:
 
     const result = JSON.parse(response.choices[0].message.content || "{}");
     return result as JdGenerationResult;
-  } catch (error) {
+  } catch (error: any) {
     console.error("OpenAI API error:", error);
+    if (error?.status === 429) {
+      throw new Error("API quota exceeded. Please check your OpenAI billing and usage limits.");
+    }
     throw new Error("Failed to process job prompt. Please try again.");
   }
 }
@@ -114,8 +117,11 @@ Department: ${fields.department || "Not specified"}`
 
     const result = JSON.parse(response.choices[0].message.content || "{}");
     return result as JdGenerationResult;
-  } catch (error) {
+  } catch (error: any) {
     console.error("OpenAI API error:", error);
+    if (error?.status === 429) {
+      throw new Error("API quota exceeded. Please check your OpenAI billing and usage limits.");
+    }
     throw new Error("Failed to generate job description. Please try again.");
   }
 }
