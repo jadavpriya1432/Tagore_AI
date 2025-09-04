@@ -89,7 +89,10 @@ export default function History() {
                 className="h-8 w-auto" 
               />
               <div className="h-8 w-px bg-white/30"></div>
-              <h1 className="text-2xl font-bold text-white">Tagore AI - History</h1>
+              <div>
+                <h1 className="text-2xl font-bold text-white">Tagore AI - History</h1>
+                <p className="text-white/70 text-xs">AI-Powered Job Description Creator</p>
+              </div>
             </div>
             <Button 
               variant="ghost" 

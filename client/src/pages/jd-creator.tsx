@@ -81,7 +81,10 @@ export default function JdCreator() {
                 className="h-8 w-auto" 
               />
               <div className="h-8 w-px bg-white/30"></div>
-              <h1 className="text-2xl font-bold text-white">Tagore AI</h1>
+              <div>
+                <h1 className="text-2xl font-bold text-white">Tagore AI</h1>
+                <p className="text-white/70 text-xs">AI-Powered Job Description Creator</p>
+              </div>
             </div>
             <div className="flex items-center space-x-3">
               <button 
