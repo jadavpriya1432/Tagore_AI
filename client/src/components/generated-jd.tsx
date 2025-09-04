@@ -40,21 +40,47 @@ export function GeneratedJd({ jobDescription, extractedData, isLoading }: Genera
       case 'txt':
         downloadAsText(jobDescription, `${filename}.txt`);
         break;
+      case 'docx':
+        downloadAsText(jobDescription, `${filename}.txt`);
+        toast({
+          title: "Info",
+          description: "DOCX download will be available soon. Downloaded as text file.",
+        });
+        break;
+      case 'odt':
+        downloadAsText(jobDescription, `${filename}.txt`);
+        toast({
+          title: "Info",
+          description: "ODT download will be available soon. Downloaded as text file.",
+        });
+        break;
+      case 'rtf':
+        downloadAsText(jobDescription, `${filename}.txt`);
+        toast({
+          title: "Info",
+          description: "RTF download will be available soon. Downloaded as text file.",
+        });
+        break;
       case 'pdf':
-        // For now, download as text. In production, you'd use a PDF generation library
         downloadAsText(jobDescription, `${filename}.txt`);
         toast({
           title: "Info",
           description: "PDF download will be available soon. Downloaded as text file.",
         });
         break;
-      case 'docx':
-        // For now, download as text. In production, you'd use a DOCX generation library
+      case 'html':
+        const htmlContent = `<!DOCTYPE html><html><head><title>${extractedData.role || 'Job Description'}</title></head><body><pre>${jobDescription}</pre></body></html>`;
+        downloadAsText(htmlContent, `${filename}.html`);
+        break;
+      case 'epub':
         downloadAsText(jobDescription, `${filename}.txt`);
         toast({
-          title: "Info", 
-          description: "DOCX download will be available soon. Downloaded as text file.",
+          title: "Info",
+          description: "EPUB download will be available soon. Downloaded as text file.",
         });
+        break;
+      case 'md':
+        downloadAsText(jobDescription, `${filename}.md`);
         break;
     }
     
@@ -144,17 +170,37 @@ export function GeneratedJd({ jobDescription, extractedData, isLoading }: Genera
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                  <DropdownMenuItem onClick={() => handleDownload('pdf')} data-testid="download-pdf">
-                    <File className="w-4 h-4 mr-2 text-red-500" />
-                    Download as PDF
-                  </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => handleDownload('docx')} data-testid="download-docx">
                     <FileCode className="w-4 h-4 mr-2 text-blue-500" />
                     Download as DOCX
                   </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleDownload('odt')} data-testid="download-odt">
+                    <FileType className="w-4 h-4 mr-2 text-orange-500" />
+                    Download as ODT
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleDownload('rtf')} data-testid="download-rtf">
+                    <File className="w-4 h-4 mr-2 text-purple-500" />
+                    Download as RTF
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleDownload('pdf')} data-testid="download-pdf">
+                    <File className="w-4 h-4 mr-2 text-red-500" />
+                    Download as PDF
+                  </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => handleDownload('txt')} data-testid="download-txt">
                     <FileType className="w-4 h-4 mr-2 text-gray-500" />
                     Download as TXT
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleDownload('html')} data-testid="download-html">
+                    <FileCode className="w-4 h-4 mr-2 text-green-500" />
+                    Download as HTML (Zipped)
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleDownload('epub')} data-testid="download-epub">
+                    <File className="w-4 h-4 mr-2 text-indigo-500" />
+                    Download as EPUB
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleDownload('md')} data-testid="download-md">
+                    <FileType className="w-4 h-4 mr-2 text-cyan-500" />
+                    Download as Markdown
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>

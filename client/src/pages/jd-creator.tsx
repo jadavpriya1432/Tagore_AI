@@ -6,9 +6,11 @@ import { GeneratedJd } from "@/components/generated-jd";
 import { useToast } from "@/hooks/use-toast";
 import { processPrompt, generateFromFields, ExtractedData } from "@/lib/api";
 import { Users } from "lucide-react";
+import { useLocation } from "wouter";
 
 export default function JdCreator() {
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
   const [prompt, setPrompt] = useState("");
   const [extractedData, setExtractedData] = useState<ExtractedData>({});
   const [jobDescription, setJobDescription] = useState("");
@@ -79,12 +81,15 @@ export default function JdCreator() {
                 className="h-8 w-auto" 
               />
               <div className="h-8 w-px bg-white/30"></div>
-              <h1 className="text-2xl font-bold text-white">AI-Powered JD Creator</h1>
+              <h1 className="text-2xl font-bold text-white">Tagore AI</h1>
             </div>
             <div className="flex items-center space-x-3">
-              <span className="text-white/80 text-sm hidden sm:block">
-                Create professional job descriptions with AI assistance
-              </span>
+              <button 
+                className="text-white/80 text-sm hover:text-white transition-colors"
+                onClick={() => setLocation('/history')}
+              >
+                History
+              </button>
               <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
                 <Users className="w-4 h-4 text-white" />
               </div>
