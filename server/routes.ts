@@ -56,8 +56,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Generate JD from structured fields
   app.post("/api/jd/generate-from-fields", async (req, res) => {
+    let fields;
     try {
-      const fields = fieldsUpdateSchema.parse(req.body);
+      fields = fieldsUpdateSchema.parse(req.body);
       
       const result = await generateJdFromFields(fields);
       
@@ -78,7 +79,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error generating from fields:", error);
       
       // If quota exceeded, provide demo response for layout testing
-      if (error instanceof Error && error.message.includes("quota exceeded")) {
+      if (error instanceof Error && error.message.includes("quota exceeded") && fields) {
         const demoResult = {
           id: "demo-id",
           extractedData: fields,

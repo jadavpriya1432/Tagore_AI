@@ -33,60 +33,15 @@ export function GeneratedJd({ jobDescription, extractedData, isLoading }: Genera
     }
   };
 
-  const handleDownload = (format: string) => {
+  const handleDownload = () => {
     const filename = `job-description-${extractedData.role?.toLowerCase().replace(/\s+/g, '-') || 'untitled'}`;
     
-    switch (format) {
-      case 'txt':
-        downloadAsText(jobDescription, `${filename}.txt`);
-        break;
-      case 'docx':
-        downloadAsText(jobDescription, `${filename}.txt`);
-        toast({
-          title: "Info",
-          description: "DOCX download will be available soon. Downloaded as text file.",
-        });
-        break;
-      case 'odt':
-        downloadAsText(jobDescription, `${filename}.txt`);
-        toast({
-          title: "Info",
-          description: "ODT download will be available soon. Downloaded as text file.",
-        });
-        break;
-      case 'rtf':
-        downloadAsText(jobDescription, `${filename}.txt`);
-        toast({
-          title: "Info",
-          description: "RTF download will be available soon. Downloaded as text file.",
-        });
-        break;
-      case 'pdf':
-        downloadAsText(jobDescription, `${filename}.txt`);
-        toast({
-          title: "Info",
-          description: "PDF download will be available soon. Downloaded as text file.",
-        });
-        break;
-      case 'html':
-        const htmlContent = `<!DOCTYPE html><html><head><title>${extractedData.role || 'Job Description'}</title></head><body><pre>${jobDescription}</pre></body></html>`;
-        downloadAsText(htmlContent, `${filename}.html`);
-        break;
-      case 'epub':
-        downloadAsText(jobDescription, `${filename}.txt`);
-        toast({
-          title: "Info",
-          description: "EPUB download will be available soon. Downloaded as text file.",
-        });
-        break;
-      case 'md':
-        downloadAsText(jobDescription, `${filename}.md`);
-        break;
-    }
+    // Always download as text file
+    downloadAsText(jobDescription, `${filename}.txt`);
     
     toast({
-      title: "Success",
-      description: `Job description downloaded as ${format.toUpperCase()}!`,
+      title: "Download Complete",
+      description: `Job description downloaded as text file! You can open it in any text editor or word processor.`,
     });
   };
 
@@ -132,21 +87,23 @@ export function GeneratedJd({ jobDescription, extractedData, isLoading }: Genera
   };
 
   return (
-    <div>
-      <Card className="shadow-lg border border-border">
-        <CardContent className="p-6">
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-to-r from-primary to-cyan-500 rounded-lg flex items-center justify-center">
-                <FileText className="w-5 h-5 text-white" />
+    <div className="h-full">
+      <Card className="shadow-lg bg-white border border-gray-200 h-full">
+        <CardContent className="p-0 flex flex-col h-full">
+          {/* Header */}
+          <div className="bg-white border-b border-gray-200 p-4 rounded-t-lg">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center">
+                  <FileText className="w-4 h-4 text-gray-600" />
+                </div>
+                <h2 className="text-lg font-semibold text-gray-800">Generated Job Description</h2>
               </div>
-              <h2 className="text-xl font-semibold text-foreground">Generated Job Description</h2>
-            </div>
             
-            <div className="flex items-center space-x-2">
-              <Button 
-                data-testid="button-copy"
-                variant="ghost"
+              <div className="flex items-center space-x-2">
+                <Button 
+                  data-testid="button-copy"
+                  variant="ghost"
                 size="sm"
                 onClick={handleCopy}
                 disabled={!jobDescription || isLoading}
@@ -156,59 +113,27 @@ export function GeneratedJd({ jobDescription, extractedData, isLoading }: Genera
                 <Copy className="w-4 h-4" />
               </Button>
               
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button 
-                    data-testid="button-download"
-                    variant="ghost"
-                    size="sm"
-                    disabled={!jobDescription || isLoading}
-                    className="p-2 hover:bg-muted"
-                    title="Download options"
-                  >
-                    <Download className="w-4 h-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem onClick={() => handleDownload('docx')} data-testid="download-docx">
-                    <FileCode className="w-4 h-4 mr-2 text-blue-500" />
-                    Download as DOCX
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => handleDownload('odt')} data-testid="download-odt">
-                    <FileType className="w-4 h-4 mr-2 text-orange-500" />
-                    Download as ODT
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => handleDownload('rtf')} data-testid="download-rtf">
-                    <File className="w-4 h-4 mr-2 text-purple-500" />
-                    Download as RTF
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => handleDownload('pdf')} data-testid="download-pdf">
-                    <File className="w-4 h-4 mr-2 text-red-500" />
-                    Download as PDF
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => handleDownload('txt')} data-testid="download-txt">
-                    <FileType className="w-4 h-4 mr-2 text-gray-500" />
-                    Download as TXT
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => handleDownload('html')} data-testid="download-html">
-                    <FileCode className="w-4 h-4 mr-2 text-green-500" />
-                    Download as HTML (Zipped)
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => handleDownload('epub')} data-testid="download-epub">
-                    <File className="w-4 h-4 mr-2 text-indigo-500" />
-                    Download as EPUB
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => handleDownload('md')} data-testid="download-md">
-                    <FileType className="w-4 h-4 mr-2 text-cyan-500" />
-                    Download as Markdown
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <Button 
+                data-testid="button-download"
+                variant="ghost"
+                size="sm"
+                disabled={!jobDescription || isLoading}
+                className="p-2 hover:bg-muted flex items-center gap-1"
+                title="Download as text file"
+                onClick={handleDownload}
+              >
+                <Download className="w-4 h-4" />
+                <span className="text-xs font-medium">Download</span>
+              </Button>
+              </div>
             </div>
           </div>
           
-          {/* JD Content */}
-          <div data-testid="jd-content" className="space-y-4 text-sm min-h-[400px]">
+          {/* White Content Area */}
+          <div className="p-4 flex-1 flex flex-col">
+          
+            {/* JD Content */}
+            <div data-testid="jd-content" className="space-y-4 text-sm flex-1 overflow-y-auto">
             {isLoading ? (
               <div className="space-y-4">
                 <div className="loading-shimmer h-4 rounded"></div>
@@ -256,14 +181,15 @@ export function GeneratedJd({ jobDescription, extractedData, isLoading }: Genera
           <div className="mt-6 pt-4 border-t border-border">
             <Button 
               data-testid="button-edit-mode"
-              variant="secondary"
-              className="w-full"
+              variant="default"
+              className="h-10 w-full bg-gradient-to-r from-blue-500 to-green-500 hover:from-blue-600 hover:to-green-600 text-white font-medium py-1 px-4 transition-colors duration-200 text-sm disabled:opacity-100"
               onClick={() => setEditMode(!editMode)}
               disabled={!jobDescription || isLoading}
             >
-              <Edit className="w-4 h-4 mr-2" />
+              <Edit className="w-3 h-3 mr-2" />
               {editMode ? "View Mode" : "Edit Job Description"}
             </Button>
+            </div>
           </div>
         </CardContent>
       </Card>

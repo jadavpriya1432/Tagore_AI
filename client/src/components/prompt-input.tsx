@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { Edit, Lightbulb, Info, Loader2 } from "lucide-react";
+import { Edit, Lightbulb, Info, Loader2, SquarePen } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface PromptInputProps {
@@ -28,64 +28,66 @@ export function PromptInput({ prompt, isLoading, onPromptChange, onSubmit }: Pro
   };
 
   return (
-    <div>
-      <Card className="shadow-lg card-gradient border border-border">
-        <CardContent className="p-6">
-          <div className="flex items-center space-x-3 mb-6">
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-              <Edit className="w-5 h-5 text-primary-foreground" />
-            </div>
-            <h2 className="text-xl font-semibold text-foreground">Create Your JD</h2>
-          </div>
-          
-          <p className="text-muted-foreground mb-4 text-sm">Describe the position you need to fill</p>
-          
-          <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-2">
-                <Lightbulb className="w-4 h-4 text-amber-500 inline mr-2" />
-                Job Requirements
-              </label>
-              <Textarea 
-                data-testid="input-job-prompt"
-                className="w-full h-32 resize-none"
-                placeholder="E.g., Need Software Engineer for San Francisco with 3+ years experience in React and Node.js"
-                value={prompt}
-                onChange={(e) => onPromptChange(e.target.value)}
-                disabled={isLoading}
-              />
-            </div>
-            
-            <div className="text-xs text-muted-foreground flex items-center space-x-2">
-              <Info className="w-3 h-3" />
-              <span>Be specific about role, location, and key requirements</span>
-            </div>
-            
-            <Button 
-              data-testid="button-generate-jd"
-              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-medium py-3 px-4 transition-colors duration-200"
-              onClick={handleSubmit}
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Processing...
-                </>
-              ) : (
-                <>
-                  <Edit className="w-4 h-4 mr-2" />
-                  Generate JD
-                </>
-              )}
-            </Button>
-            
-            {isLoading && (
-              <div className="flex items-center space-x-2 text-muted-foreground">
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span className="text-sm">Processing your request...</span>
+    <div className="h-full">
+      <Card className="shadow-lg bg-white border border-gray-200 h-full overflow-hidden">
+        <CardContent className="p-0 h-full flex flex-col">
+          {/* Header */}
+          <div className="bg-white border-b border-gray-200 p-4 rounded-t-lg">
+            <div className="flex items-center space-x-3 mb-2">
+              <div className="w-6 h-6 bg-gray-100 rounded-lg flex items-center justify-center">
+                <SquarePen className="w-3 h-3 text-gray-600" />
               </div>
-            )}
+              <h2 className="text-base font-semibold text-gray-800">Create Your JD</h2>
+            </div>
+            <p className="text-gray-600 text-xs">Describe the position you need to fill</p>
+          </div>
+
+          {/* Body */}
+          <div className="p-4 h-[300px] flex flex-col overflow-hidden">
+            <label className="block text-xs font-medium text-gray-700 mb-1">
+              <Lightbulb className="w-3 h-3 text-amber-500 inline mr-2" />
+              Job Requirements
+            </label>
+
+            {/* Fixed scrollable textarea */}
+            <Textarea
+              className="flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm resize-none 
+                         overflow-y-auto ring-offset-background placeholder:text-muted-foreground 
+                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring 
+                         focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              data-testid="input-job-prompt"
+              placeholder="E.g., Need solar EPC engineer for Rajasthan site"
+              value={prompt}
+              onChange={(e) => onPromptChange(e.target.value)}
+              disabled={isLoading}
+            />
+
+            {/* Button */}
+            <div className="mt-3">
+              <Button
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md ring-offset-background
+                           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring 
+                           focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 
+                           [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 
+                           bg-gradient-to-r from-blue-500 to-green-500 hover:from-blue-600 hover:to-green-600
+                           text-white font-medium py-1 px-4 transition-colors duration-200 text-sm h-10 w-full"
+                data-testid="button-generate-jd"
+                onClick={handleSubmit}
+                disabled={isLoading}
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 className="w-3 h-3 mr-2 animate-spin" />
+                    Processing...
+                  </>
+                ) : (
+                  <>
+                    <SquarePen className="w-3 h-3 mr-2" />
+                    Generate JD
+                  </>
+                )}
+              </Button>
+            </div>
           </div>
         </CardContent>
       </Card>
